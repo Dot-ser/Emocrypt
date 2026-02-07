@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+![Screenshot](./.assets/web.png)
+
+## EmoCrypt
+
+EmoCrypt is a client-side emoji cipher editor that encrypts text in your browser and renders the ciphertext as emojis. It uses AES-256-GCM with a PBKDF2-derived key so you can share encrypted text without exposing the original message.
+
+## Features
+
+- Client-side encryption and decryption only (no server storage).
+- AES-256-GCM with PBKDF2 key derivation.
+- Emoji-safe transport format for copy/paste.
+- Theme toggle (light, dark, system).
+- Clear feedback with toasts and copy-to-clipboard helpers.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Web Crypto API
+
+## Screenshots 👇🏻
+<details align="center">
+
+> Website View
+
+![ss](./.assets/web.png)
+
+> Dark Theme
+
+![Dark](./.assets/bg-dark-web.png)
+
+> Mobile View
+
+![MOB](./.assets/mob-web.png)
+
+> Mobile Dark Theme
+
+![DARK MOB](./.assets/bg-dark-mob-web.png)
+
+</details>
+
+## How It Works
+
+1. The secret key is converted into a cryptographic key with PBKDF2 (SHA-256, 100,000 iterations).
+2. The message is encrypted using AES-256-GCM in the browser.
+3. The IV is prepended to the ciphertext, then the bytes are converted to a base64 string.
+4. Base64 characters are mapped to a fixed emoji set for safe transport.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ (recommended)
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build and Start (Production)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Usage
 
-To learn more about Next.js, take a look at the following resources:
+### Encrypt
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Enter a secret key.
+2. Type your message.
+3. Click "Encrypt to Emoji".
+4. Copy the emoji ciphertext.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Decrypt
 
-## Deploy on Vercel
+1. Paste the emoji ciphertext.
+2. Enter the same secret key.
+3. Click "Decrypt Message".
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- app/ - Next.js App Router pages and layout
+- components/ - UI components (theme toggle, toast, key prompt)
+- lib/ - Crypto and emoji encoding helpers
+- public/ - Static assets
+
+## Security Notes
+
+- Anyone with the key can decrypt the emojis. Treat it like a password.
+- Do not reuse your key across services.
+- Messages are never sent to a backend, but clipboard and browser extensions can still access your local data.
+
+## Scripts
+
+- npm run dev - Start the dev server
+- npm run build - Build for production
+- npm run start - Run the production server
+- npm run lint - Run ESLint
+
+
+<p align="center"> Developed by DOT-007 </p>
